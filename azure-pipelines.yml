@@ -1,0 +1,19 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: UseNode@1
+  inputs:
+    version: '22.x'
+- script: |
+    npm ci
+    npx playwright install --with-deps chromium
+    npm test
+  displayName: Run BDD tests
+- task: PublishTestResults@2
+  condition: succeededOrFailed()
+  inputs:
+    testResultsFiles: 'reports/junit.xml'

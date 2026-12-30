@@ -1,0 +1,20 @@
+{
+  "cucumber.features": ["Tests/Stories/**/*.feature"],
+  "cucumber.glue": ["Tests/Steps/**/*.ts"],
+  "editor.quickSuggestions": {
+    "comments": false,
+    "strings": true,
+    "other": true
+  },
+  "editor.codeLens": true,
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": false,
+    "**/.git": true
+  },
+  "cucumber-test-runner-new.testRunner": "cucumber-js",
+  "cucumber-test-runner-new.enableCodeLens": true,
+  "files.associations": {
+    "*.feature": "cucumber"
+  }
+}

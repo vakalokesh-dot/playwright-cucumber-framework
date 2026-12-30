@@ -1,0 +1,5 @@
+{
+  "default": {
+    "require": ["dist/Tests/Steps/**/*.js", "dist/Utilities/Hooks/**/*.js"]
+  }
+}

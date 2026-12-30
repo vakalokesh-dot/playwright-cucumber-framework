@@ -1,0 +1,42 @@
+{
+  "name": "playwright-bdd-pom-framework",
+  "version": "1.0.0",
+  "description": "BDD Page Object Model framework for Playwright web automation with Cucumber.js",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist reports",
+    "test": "npm run build && cucumber-js",
+    "test:parallel": "npm run build && cucumber-js --parallel 4",
+    "test:headless": "npm run build && cucumber-js --publish-quiet",
+    "test:chrome": "npm run build && BROWSER=chromium cucumber-js",
+    "test:firefox": "npm run build && BROWSER=firefox cucumber-js",
+    "test:webkit": "npm run build && BROWSER=webkit cucumber-js",
+    "test:api": "npm run build && cucumber-js --tags @api",
+    "report": "node scripts/generateReport.js",
+    "watch": "tsc --watch",
+    "lint": "tsc --noEmit"
+  },
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "bdd",
+    "pom",
+    "web-automation",
+    "testing"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "playwright": "^1.40.0"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^9.5.0",
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^20.0.0",
+    "cucumber-html-reporter": "^7.1.1",
+    "playwright-bdd": "^10.0.0",
+    "typescript": "^5.3.0"
+  }
+}

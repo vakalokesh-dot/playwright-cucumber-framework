@@ -1,0 +1,10 @@
+{
+  "B001": {
+    "firstname": "Test", "lastname": "User", "totalprice": 150, "depositpaid": true,
+    "bookingdates": { "checkin": "2027-01-10", "checkout": "2027-01-12" }
+  },
+  "B002": {
+    "firstname": "Updated", "lastname": "User", "totalprice": 275, "depositpaid": false,
+    "bookingdates": { "checkin": "2027-02-01", "checkout": "2027-02-05" }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "browserConfig": {
+    "browserType": "chromium",
+    "headless": false,
+    "slowMo": 500,
+    "args": ["--disable-blink-features=AutomationControlled"]
+  },
+  "viewportConfig": {
+    "width": 1920,
+    "height": 1080
+  },
+  "timeouts": {
+    "implicit": 10000,
+    "explicit": 10000,
+    "pageLoad": 30000
+  },
+  "retry": {
+    "enabled": false,
+    "maxRetries": 1,
+    "retryTagFilter": "@flaky"
+  },
+  "parallel": {
+    "workers": 4,
+    "retryWorkers": 0
+  },
+  "reporting": {
+    "generateReport": true,
+    "reportPath": "./reports",
+    "screenshotOnFailure": true,
+    "screenshotsPath": "./reports/screenshots",
+    "videoRecording": false
+  },
+  "urls": {
+    "SauceDemo": "https://www.saucedemo.com/",
+    "BookerApi": "https://restful-booker.herokuapp.com"
+  },
+  "testData": {
+    "validUser": {
+      "username": "standard_user",
+      "password": "secret_sauce"
+    },
+    "invalidUser": {
+      "username": "locked_out_user",
+      "password": "secret_sauce"
+    },
+    "apiUser": { 
+      "username": "admin", 
+      "password": "password123" 
+    },
+    "testTimeout": 15000
+  },
+  "logging": {
+    "enabled": true,
+    "level": "info",
+    "logPath": "./logs"
+  },
+  "environment": {
+    "ENV": "staging",
+    "BROWSER": "chromium"
+  }
+}
