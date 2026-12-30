@@ -38,4 +38,4 @@ reports/
 test-results/
 playwright-report/
 pw-agents/
-.github/
+.github/copilot-instructions.md

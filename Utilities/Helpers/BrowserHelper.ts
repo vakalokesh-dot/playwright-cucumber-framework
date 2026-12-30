@@ -22,7 +22,7 @@ export async function launchBrowser(): Promise<Browser> {
   // Azure DevOps sets TF_BUILD; build agents have no screen
   const config = {
     ...settings.browserConfig,
-    headless: process.env.TF_BUILD ? true : settings.browserConfig.headless,
+    headless: process.env.CI || process.env.TF_BUILD ? true : settings.browserConfig.headless,
   };
 
   switch (browserType.toLowerCase()) {
