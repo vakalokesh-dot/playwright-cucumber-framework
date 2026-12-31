@@ -1,0 +1,22 @@
+name: Auto PR
+
+on:
+  push:
+    branches-ignore: [master]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  create-pr:
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          open=$(gh pr list --head "$GITHUB_REF_NAME" --base master --json number --jq length)
+          if [ "$open" = "0" ]; then
+            gh pr create --base master --head "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --body "Changes from $GITHUB_REF_NAME"
+          fi
