@@ -17,7 +17,8 @@ import { takeScreenshotOnFailure } from '../Helpers/ScreenshotHelper.js';
 import { request } from 'playwright';
 import { readFileSync } from 'fs';
 
-setDefaultTimeout(30000);
+const { browserConfig } = JSON.parse(readFileSync('Settings.json', 'utf-8'));
+setDefaultTimeout(browserConfig.wait);
 
 Before({ tags: '@api' }, async function (this: any) {
   const { urls } = JSON.parse(readFileSync('Settings.json', 'utf-8'));

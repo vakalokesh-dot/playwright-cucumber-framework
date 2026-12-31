@@ -18,7 +18,7 @@ let page: Page | null = null;
  * Launch browser based on settings
  */
 export async function launchBrowser(): Promise<Browser> {
-  const browserType = process.env.BROWSER || settings.browserConfig.browserType;
+  const browserType = settings.browserConfig.browserType;
   // Azure DevOps sets TF_BUILD; build agents have no screen
   const config = {
     ...settings.browserConfig,

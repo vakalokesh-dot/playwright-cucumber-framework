@@ -1,6 +1,24 @@
-trigger:
-- main
+trigger:            # runs on push to these branches
+  branches:
+    include:
+      - master
+      - release/*
+    exclude:
+      - experimental/*
 
+pr:                 # runs on GitHub pull requests into these branches
+  branches:
+    include:
+      - master
+
+schedules:
+- cron: '30 19 * * *'
+  displayName: Nightly run
+  branches:
+    include:
+      - master
+  always: true      # run even if nothing changed
+  
 pool:
   vmImage: ubuntu-latest
 

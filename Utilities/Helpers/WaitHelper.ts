@@ -16,7 +16,7 @@ const settings = JSON.parse(readFileSync(settingsPath, 'utf-8'));
 export async function waitForElement(selector: string, timeout?: number): Promise<void> {
   const page = getPage();
   await page.waitForSelector(selector, {
-    timeout: timeout || settings.timeouts.explicit,
+    timeout: timeout || settings.browserConfig.wait,
   });
 }
 
@@ -27,7 +27,7 @@ export async function waitForElementHidden(selector: string, timeout?: number): 
   const page = getPage();
   await page.waitForSelector(selector, {
     state: 'hidden',
-    timeout: timeout || settings.timeouts.explicit,
+    timeout: timeout || settings.browserConfig.wait,
   });
 }
 
@@ -37,7 +37,7 @@ export async function waitForElementHidden(selector: string, timeout?: number): 
 export async function waitForNavigation(timeout?: number): Promise<void> {
   const page = getPage();
   await page.waitForLoadState('networkidle', {
-    timeout: timeout || settings.timeouts.pageLoad,
+    timeout: timeout || settings.browserConfig.wait,
   });
 }
 
@@ -53,7 +53,7 @@ export async function sleep(ms: number): Promise<void> {
  */
 export async function waitForCondition(
   condition: () => Promise<boolean>,
-  timeout: number = settings.timeouts.explicit,
+  timeout: number = settings.browserConfig.wait,
   interval: number = 500
 ): Promise<void> {
   const startTime = Date.now();

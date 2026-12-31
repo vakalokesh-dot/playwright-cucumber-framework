@@ -1,4 +1,5 @@
 const oneFeature = process.argv.some((arg) => /\.feature(:\d+)*$/.test(arg));
+const settings = require('./Settings.json');
 module.exports = {
   default: {
     paths: oneFeature ? [] : ['Tests/Stories/**/*.feature'],
@@ -10,7 +11,7 @@ module.exports = {
       'junit:reports/junit.xml'
     ],
     formatOptions: { snippetInterface: 'async-await' },
-    parallel: 1,
+    parallel: settings.parallel.workers,
     retry: 0,
     dryRun: false,
     failFast: false
